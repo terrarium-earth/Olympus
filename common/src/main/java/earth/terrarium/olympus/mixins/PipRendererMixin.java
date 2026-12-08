@@ -3,7 +3,8 @@ package earth.terrarium.olympus.mixins;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import earth.terrarium.olympus.client.utils.PipPipelineHelper;
 import java.util.Objects;
-import net.minecraft.client.gui.GuiPipeline;import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 

@@ -1,8 +1,11 @@
 package earth.terrarium.olympus.client.components.map;
 
-import com.mojang.blaze3d.platform.NativeImage;import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.ExternalTextureProvider;import net.minecraft.client.renderer.texture.TextureResources;import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
+import net.minecraft.resources.Identifier;
 
 public class MapRenderer {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("olympus","dynamic_map");
