@@ -5,8 +5,9 @@ import earth.terrarium.olympus.client.components.base.renderer.WidgetRenderer;
 import earth.terrarium.olympus.client.components.base.renderer.WidgetRendererContext;
 import earth.terrarium.olympus.client.constants.MinecraftColors;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
@@ -30,7 +31,7 @@ public class IconWidgetRenderer<T extends AbstractWidget> implements WidgetRende
 
         if (drawShadow) {
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     icon,
                     context.getX() + 1, context.getY() + 1,
                     context.getWidth(), context.getHeight(),
@@ -39,7 +40,7 @@ public class IconWidgetRenderer<T extends AbstractWidget> implements WidgetRende
         }
 
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 icon,
                 context.getX(), context.getY(),
                 context.getWidth(), context.getHeight(),

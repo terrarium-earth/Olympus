@@ -10,10 +10,14 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.FeatureRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.renderer.RenderPassLayouts;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
 public class OlympusFabricClient implements ClientModInitializer {
+    public static void registerPipelines() {
+        RenderPipelines.precompiled(RoundedTexture.PIPELINE, RenderPassLayouts.COLOR_ONLY);
+        RenderPipelines.precompiled(RoundedRectangle.PIPELINE, RenderPassLayouts.COLOR_ONLY);
+    }
 
     @Override
     public void onInitializeClient() {
@@ -22,7 +26,5 @@ public class OlympusFabricClient implements ClientModInitializer {
         PictureInPictureRendererRegistry.register(_ -> new RoundedRectanglePIPRenderer());
         FeatureRendererRegistry.register(PipelineSubmitFeatureRenderer.TYPE, PipelineSubmitFeatureRenderer::new);
 
-        RenderPipelines.register(RoundedTexture.PIPELINE);
-        RenderPipelines.register(RoundedRectangle.PIPELINE);
     }
 }

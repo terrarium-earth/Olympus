@@ -10,14 +10,13 @@ import earth.terrarium.olympus.client.utils.State;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.IMEPreeditOverlay;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.PreeditEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
@@ -84,7 +83,7 @@ public class MultilineTextBox extends BaseWidget {
     }
 
     protected void setScroll(double scroll) {
-        this.scroll = Mth.clamp(scroll, 0, Math.max(0, this.lastHeight - (this.height - 8)));
+        this.scroll = Math.clamp(scroll, 0, Math.max(0, this.lastHeight - (this.height - 8)));
     }
 
     protected void changeScroll(double delta) {
@@ -98,12 +97,12 @@ public class MultilineTextBox extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         if (!this.isVisible()) return;
 
-        var texture = this.sprites.get(this.active, this.isHoveredOrFocused());
+        var texture = this.sprites.get(this.active, this.isHovered());
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), getWidth(), getHeight());
+        graphics.blitSprite(GuiPipeline.TEXTURED, texture, getX(), getY(), getWidth(), getHeight());
 
         boolean renderScrollbar = this.lastHeight > this.height - 8;
 
@@ -114,7 +113,7 @@ public class MultilineTextBox extends BaseWidget {
 
         if (renderScrollbar) {
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     UIConstants.id("lists/scroll/bar"),
                     getX() + getWidth() - 5,
                     getY() + 4,
@@ -125,7 +124,7 @@ public class MultilineTextBox extends BaseWidget {
             var scrollBarHeight = (int) ((this.height - 8) / (double) this.lastHeight * (this.height - 8));
             var scrollBarY = (int) ((this.scroll / (double) this.lastHeight) * (this.height - 8));
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     UIConstants.id("lists/scroll/thumb"),
                     getX() + getWidth() - 6,
                     getY() + 4 + scrollBarY,
@@ -133,7 +132,7 @@ public class MultilineTextBox extends BaseWidget {
                     scrollBarHeight
             );
 
-            if (mouseX > getX() + getWidth() - 7 && mouseY > getY() + 4 && mouseY < getY() + this.height - 4 && this.isHovered()) {
+            if (graphics.mouseX() > getX() + getWidth() - 7 && graphics.mouseY() > getY() + 4 && graphics.mouseY() < getY() + this.height - 4 && this.isHovered()) {
                 graphics.requestCursor(CursorTypes.RESIZE_NS);
             }
         }

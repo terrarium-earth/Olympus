@@ -30,8 +30,8 @@ public class TextWidget extends BaseWidget implements ColorableWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderer.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY), partialTick);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        this.renderer.render(graphics, this);
     }
 
     @Override

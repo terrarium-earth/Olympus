@@ -44,7 +44,7 @@ public abstract class BaseWidget extends AbstractWidget {
     }
 
     @Override
-    protected abstract void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick);
+    protected abstract void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics);
 
     @Override
     protected void updateWidgetNarration(@NotNull NarrationElementOutput output) {

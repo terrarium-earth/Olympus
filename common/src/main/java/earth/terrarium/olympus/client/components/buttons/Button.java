@@ -13,6 +13,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -35,11 +36,11 @@ public class Button extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.isHovered = graphics.containsPointInScissor(mouseX, mouseY) && isMouseOver(mouseX, mouseY);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        this.isHovered = graphics.containsPointInScissor(graphics.mouseX(), graphics.mouseY()) && isMouseOver(graphics.mouseX(), graphics.mouseY());
 
-        this.background.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY), partialTick);
-        this.foreground.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY), partialTick);
+        this.background.render(graphics, this);
+        this.foreground.render(graphics, this);
 
         if (this.isHovered) {
             graphics.requestCursor(CursorTypes.POINTING_HAND);

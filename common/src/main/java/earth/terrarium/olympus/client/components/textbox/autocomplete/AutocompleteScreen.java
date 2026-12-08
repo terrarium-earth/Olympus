@@ -8,10 +8,11 @@ import earth.terrarium.olympus.client.ui.UIConstants;
 import earth.terrarium.olympus.client.utils.ListenableState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
@@ -83,10 +84,10 @@ public class AutocompleteScreen<T> extends Overlay {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         if (this.filteredSuggestions.isEmpty()) return;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIST, this.x(), this.y(), this.width(), this.height());
+        graphics.blitSprite(GuiPipeline.TEXTURED, LIST, this.x(), this.y(), this.width(), this.height());
     }
 
     public void filter(String text) {
@@ -97,7 +98,7 @@ public class AutocompleteScreen<T> extends Overlay {
                     .map(this.widget.mapper)
                     .map(it -> new AutocompleteEntry(this.width() - 3, ENTRY_HEIGHT, it, () -> {
                         this.text.set(it);
-                        this.textBox.keyPressed(new KeyEvent(InputConstants.KEY_RETURN, 0, 0));
+                        this.textBox.keyPressed(new KeyEvent(InputConstants.KEY_RETURN, 0, 0, false));
                         this.onClose();
                     }))
                     .forEach(this.filteredSuggestions::add);
