@@ -8,9 +8,9 @@ import earth.terrarium.olympus.client.constants.MinecraftColors;
 import earth.terrarium.olympus.client.utils.State;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.input.MouseButtonEvent;import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -60,8 +60,8 @@ public class PresetsSelector extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, background, this.getX(), this.getY(), this.getWidth(), this.getHeight());
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, background, this.getX(), this.getY(), this.getWidth(), this.getHeight());
         int size = (this.getWidth() - 18) / 8;
 
         int i = 0;
@@ -75,7 +75,7 @@ public class PresetsSelector extends BaseWidget {
             if (!withAlpha) rgba |= 0xFF000000;
             graphics.fill(x, y, x + size, y + size, rgba);
             graphics.outline(x, y, size, size, 0xFFDDDDDD);
-            if (mouseX >= x && mouseX <= x + size && mouseY >= y && mouseY <= y + size) {
+            if (graphics.mouseX() >= x && graphics.mouseX() <= x + size && graphics.mouseY() >= y && graphics.mouseY() <= y + size) {
                 graphics.outline(x, y, size, size, 0xFF000000);
                 Screen screen = Minecraft.getInstance().gui.screen();
                 if (screen != null) {
@@ -84,7 +84,7 @@ public class PresetsSelector extends BaseWidget {
                             .append(Component.literal(String.format(Locale.ROOT, "#%06X", rgba)).withColor(0xFFFFFFFF))
                             .append(Component.literal("]")).withColor(rgba | 0xFF000000);
 
-                    graphics.setTooltipForNextFrame(text, mouseX, mouseY);
+                    graphics.setTooltipForNextFrame(text, graphics.mouseX(), graphics.mouseY());
                 }
             }
             i++;

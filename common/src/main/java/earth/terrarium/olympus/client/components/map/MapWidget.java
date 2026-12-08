@@ -6,8 +6,9 @@ import earth.terrarium.olympus.client.ui.UITexts;
 import earth.terrarium.olympus.client.utils.State;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
@@ -49,8 +50,8 @@ public class MapWidget extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.texture, this.getX(), this.getY(), this.getWidth(), this.getHeight());
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, this.texture, this.getX(), this.getY(), this.getWidth(), this.getHeight());
 
         if (!initialized) {
             this.refreshMap();
@@ -111,7 +112,7 @@ public class MapWidget extends BaseWidget {
         pose.rotate((float) Math.toRadians(player.getYRot()));
         pose.translate(-4f, -4f);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, MAP_ICONS, 0, 0, 0f, 0f, 8, 8, 8, 8);
+        graphics.blit(GuiPipeline.TEXTURED, MAP_ICONS, 0, 0, 0f, 0f, 8, 8, 8, 8);
 
         pose.popMatrix();
     }

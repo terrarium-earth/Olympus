@@ -7,10 +7,10 @@ import earth.terrarium.olympus.client.components.base.renderer.WidgetRendererCon
 import earth.terrarium.olympus.client.ui.UIConstants;
 import earth.terrarium.olympus.client.utils.GuiGraphicsHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
@@ -43,7 +43,7 @@ public class ListWidget extends BaseParentWidget {
         int scrollBarY = context.getY() + Math.round(((float) widget.getScroll() / (float) widget.getContentHeight()) * context.getHeight());
 
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 SCROLLBAR,
                 context.getX() + (context.getWidth() - 2) / 2,
                 context.getY(),
@@ -52,7 +52,7 @@ public class ListWidget extends BaseParentWidget {
         );
 
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 SCROLLBAR_THUMB,
                 context.getX(),
                 scrollBarY,
@@ -99,7 +99,7 @@ public class ListWidget extends BaseParentWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         boolean showsScrollBar = this.lastHeight > this.height;
         int actualWidth = getWidth() - (showsScrollBar ? getScrollbarThumbWidth() + getScrollbarPadding() * 2 : 0);
 
@@ -107,14 +107,21 @@ public class ListWidget extends BaseParentWidget {
             int y = this.getY() - (int) scroll;
             this.lastHeight = 0;
 
-            boolean canHoverItems = this.isHovered && graphics.containsPointInScissor(mouseX, mouseY);
+            boolean canHoverItems = this.isHovered && graphics.containsPointInScissor(graphics.mouseX(), graphics.mouseY());
 
             for (AbstractWidget item : items) {
                 item.setWidth(actualWidth);
                 item.setX(getX());
                 item.setY(y);
 
-                item.extractRenderState(graphics, canHoverItems ? mouseX : -1, canHoverItems ? mouseY : -1, partialTicks);
+                Runnable runnable = () -> {
+                    item.extractRenderState(graphics);
+                };
+                if (canHoverItems) {
+                    runnable.run();
+                } else {
+                    graphics.extractWithoutMouse(runnable);
+                }
                 y += item.getHeight() + gap;
                 this.lastHeight += item.getHeight() + gap;
             }
@@ -123,10 +130,10 @@ public class ListWidget extends BaseParentWidget {
         }
 
         if (this.lastHeight > this.height) {
-            this.scrollbarRenderer.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY).setWidth(scrollWidth).setHeight(getHeight() - scrollbarGap * 2).setY(getY() + scrollbarGap).setX(this.getX() + this.getWidth() - scrollWidth - scrollbarGap), partialTicks);
+            this.scrollbarRenderer.render(graphics, new WidgetRendererContext<>(this, graphics).setWidth(scrollWidth).setHeight(getHeight() - scrollbarGap * 2).setY(getY() + scrollbarGap).setX(this.getX() + this.getWidth() - scrollWidth - scrollbarGap));
         }
 
-        if (this.isMouseOverScrollBar(mouseX, mouseY)) {
+        if (this.isMouseOverScrollBar(graphics.mouseX(), graphics.mouseY())) {
             graphics.requestCursor(CursorTypes.RESIZE_NS);
         }
     }
@@ -150,7 +157,7 @@ public class ListWidget extends BaseParentWidget {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        this.scroll = Mth.clamp(this.scroll - scrollY * 10, 0, Math.max(0, this.lastHeight - this.height));
+        this.scroll = Math.clamp(this.scroll - scrollY * 10, 0, Math.max(0, this.lastHeight - this.height));
         return true;
     }
 
@@ -177,7 +184,7 @@ public class ListWidget extends BaseParentWidget {
         var bottom = getY() + getHeight() - this.scrollbarGap;
         var percent = (mouseY - top) / (bottom - top);
 
-        this.scroll = Mth.clamp(
+        this.scroll = Math.clamp(
                 (this.lastHeight - this.height) * percent,
                 0, Math.max(0, this.lastHeight - this.height)
         );
@@ -224,7 +231,7 @@ public class ListWidget extends BaseParentWidget {
 
     protected void updateScrollBar() {
         updateLastHeight();
-        this.scroll = Mth.clamp(this.scroll, 0, Math.max(0, this.lastHeight - this.height + this.overScroll));
+        this.scroll = Math.clamp(this.scroll, 0, Math.max(0, this.lastHeight - this.height + this.overScroll));
     }
 
     public boolean isScrolling() {

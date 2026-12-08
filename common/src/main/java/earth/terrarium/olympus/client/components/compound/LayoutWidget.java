@@ -8,12 +8,13 @@ import earth.terrarium.olympus.client.ui.UIConstants;
 import earth.terrarium.olympus.client.utils.GuiGraphicsHelper;
 import earth.terrarium.olympus.client.utils.Orientation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -61,14 +62,16 @@ public class LayoutWidget<T extends Layout> extends BaseParentWidget {
         int scrollWidth = (int) (context.getWidth() * (context.getWidth() / (float) widget.getContentWidth())) + (widget.getViewWidth() - context.getWidth());
         int scrollX = (int) ((widget.getXScroll() + widget.getOverscrollX()) / (float) widget.getContentWidth() * context.getWidth());
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UIConstants.SCROLLBAR,
+        graphics.blitSprite(
+                GuiPipeline.TEXTURED, UIConstants.SCROLLBAR,
                 context.getX(),
                 context.getY() + 2,
                 context.getWidth(),
                 context.getHeight() - 4
         );
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UIConstants.SCROLLBAR_THUMB,
+        graphics.blitSprite(
+                GuiPipeline.TEXTURED, UIConstants.SCROLLBAR_THUMB,
                 context.getX() + scrollX,
                 context.getY(),
                 scrollWidth,
@@ -82,14 +85,16 @@ public class LayoutWidget<T extends Layout> extends BaseParentWidget {
         int scrollHeight = (int) (context.getHeight() * (context.getHeight() / (float) widget.getContentHeight())) + (widget.getViewHeight() - context.getHeight());
         int scrollY = (int) ((widget.getYScroll() + widget.getOverscrollY()) / (float) widget.getContentHeight() * context.getHeight());
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UIConstants.SCROLLBAR,
+        graphics.blitSprite(
+                GuiPipeline.TEXTURED, UIConstants.SCROLLBAR,
                 context.getX() + 2,
                 context.getY(),
                 context.getWidth() - 4,
                 context.getHeight()
         );
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UIConstants.SCROLLBAR_THUMB,
+        graphics.blitSprite(
+                GuiPipeline.TEXTURED, UIConstants.SCROLLBAR_THUMB,
                 context.getX(),
                 context.getY() + scrollY,
                 context.getWidth(),
@@ -124,7 +129,7 @@ public class LayoutWidget<T extends Layout> extends BaseParentWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         if (!arranged) {
             withContents(Consumers.nop());
             arranged = true;
@@ -133,36 +138,36 @@ public class LayoutWidget<T extends Layout> extends BaseParentWidget {
         layout.setPosition(getX() - xScroll + contentMargin, getY() - yScroll + contentMargin);
 
         if (background != null) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, background, getX(), getY(), getViewWidth() + contentMargin * 2, getViewHeight() + contentMargin * 2);
+            graphics.blitSprite(GuiPipeline.TEXTURED, background, getX(), getY(), getViewWidth() + contentMargin * 2, getViewHeight() + contentMargin * 2);
         }
 
         if (GuiGraphicsHelper.enableScissor(graphics, getX() + contentMargin, getY() + contentMargin, getX() + getViewWidth() + contentMargin, getY() + getViewHeight() + contentMargin)) {
-            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+            super.extractWidgetRenderState(graphics);
             graphics.disableScissor();
         }
 
         if (isXScrollbarVisible()) {
             if (scrollbarBackground != null) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, scrollbarBackground, getX(), getY() + getViewHeight() + contentMargin * 2, getViewWidth() + contentMargin * 2, getHeight() - getViewHeight() - contentMargin * 2);
+                graphics.blitSprite(GuiPipeline.TEXTURED, scrollbarBackground, getX(), getY() + getViewHeight() + contentMargin * 2, getViewWidth() + contentMargin * 2, getHeight() - getViewHeight() - contentMargin * 2);
             }
-            scrollbarXRenderer.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY).setHeight(scrollWidth).setWidth(getViewWidth() - scrollMargin * 2).setX(getX() + scrollMargin).setY(this.getY() + this.getViewHeight() + scrollMargin + contentMargin * 2), partialTick);
-            if (isOverScrollbarX(mouseX, mouseY)) {
+            scrollbarXRenderer.render(graphics, new WidgetRendererContext<>(this, graphics).setHeight(scrollWidth).setWidth(getViewWidth() - scrollMargin * 2).setX(getX() + scrollMargin).setY(this.getY() + this.getViewHeight() + scrollMargin + contentMargin * 2));
+            if (isOverScrollbarX(graphics.mouseX(), graphics.mouseY())) {
                 graphics.requestCursor(CursorTypes.RESIZE_EW);
             }
         }
 
         if (isYScrollbarVisible()) {
             if (scrollbarBackground != null) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, scrollbarBackground, getX() + getViewWidth() + contentMargin * 2, getY(), getWidth() - getViewWidth() - contentMargin * 2, getViewHeight() + contentMargin * 2);
+                graphics.blitSprite(GuiPipeline.TEXTURED, scrollbarBackground, getX() + getViewWidth() + contentMargin * 2, getY(), getWidth() - getViewWidth() - contentMargin * 2, getViewHeight() + contentMargin * 2);
             }
-            scrollbarYRenderer.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY).setWidth(scrollWidth).setHeight(getViewHeight() - scrollMargin * 2).setX(this.getX() + this.getViewWidth() + scrollMargin + contentMargin * 2).setY(getY() + scrollMargin), partialTick);
-            if (isOverScrollbarY(mouseX, mouseY)) {
+            scrollbarYRenderer.render(graphics, new WidgetRendererContext<>(this, graphics).setWidth(scrollWidth).setHeight(getViewHeight() - scrollMargin * 2).setX(this.getX() + this.getViewWidth() + scrollMargin + contentMargin * 2).setY(getY() + scrollMargin));
+            if (isOverScrollbarY(graphics.mouseX(), graphics.mouseY())) {
                 graphics.requestCursor(CursorTypes.RESIZE_NS);
             }
         }
 
         if (isYScrollbarVisible() && isXScrollbarVisible() && scrollbarBackground != null) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, scrollbarBackground, getX() + getViewWidth() + contentMargin * 2, getY() + getViewHeight() + contentMargin * 2, getWidth() - getViewWidth() - contentMargin * 2, getHeight() - getViewHeight() - contentMargin * 2);
+            graphics.blitSprite(GuiPipeline.TEXTURED, scrollbarBackground, getX() + getViewWidth() + contentMargin * 2, getY() + getViewHeight() + contentMargin * 2, getWidth() - getViewWidth() - contentMargin * 2, getHeight() - getViewHeight() - contentMargin * 2);
         }
     }
 
@@ -356,12 +361,12 @@ public class LayoutWidget<T extends Layout> extends BaseParentWidget {
     }
 
     public LayoutWidget<T> withScrollX(int x) {
-        this.xScroll = Mth.clamp(x, -overscrollX, Math.max(0, layout.getWidth() + overscrollX - this.getViewWidth()));
+        this.xScroll = Math.clamp(x, -overscrollX, Math.max(0, layout.getWidth() + overscrollX - this.getViewWidth()));
         return this;
     }
 
     public LayoutWidget<T> withScrollY(int y) {
-        this.yScroll = Mth.clamp(y, -overscrollY, Math.max(0, layout.getHeight() + overscrollY - this.getViewHeight()));
+        this.yScroll = Math.clamp(y, -overscrollY, Math.max(0, layout.getHeight() + overscrollY - this.getViewHeight()));
         return this;
     }
 
@@ -463,9 +468,9 @@ public class LayoutWidget<T extends Layout> extends BaseParentWidget {
                 var isPastTop = widget.getY() < this.getY() + contentMargin;
 
                 if (isPastBottom && !isPastTop) {
-                    yScroll = Mth.clamp(yScroll + widget.getBottom() - (this.getY() + contentMargin + this.getViewHeight()), -overscrollY, Math.max(0, layout.getHeight() + overscrollY - this.getViewHeight()));
+                    yScroll = Math.clamp(yScroll + widget.getBottom() - (this.getY() + contentMargin + this.getViewHeight()), -overscrollY, Math.max(0, layout.getHeight() + overscrollY - this.getViewHeight()));
                 } else if (isPastTop && !isPastBottom) {
-                    yScroll = Mth.clamp(yScroll - (this.getY() + contentMargin - widget.getY()), -overscrollY, Math.max(0, layout.getHeight() + overscrollY - this.getViewHeight()));
+                    yScroll = Math.clamp(yScroll - (this.getY() + contentMargin - widget.getY()), -overscrollY, Math.max(0, layout.getHeight() + overscrollY - this.getViewHeight()));
                 }
             }
 
@@ -474,9 +479,9 @@ public class LayoutWidget<T extends Layout> extends BaseParentWidget {
                 var isPastLeft = widget.getX() < this.getX() + contentMargin;
 
                 if (isPastRight && !isPastLeft) {
-                    xScroll = Mth.clamp(xScroll + widget.getRight() - (this.getX() + contentMargin + this.getViewWidth()), -overscrollX, Math.max(0, layout.getWidth() + overscrollX - this.getViewWidth()));
+                    xScroll = Math.clamp(xScroll + widget.getRight() - (this.getX() + contentMargin + this.getViewWidth()), -overscrollX, Math.max(0, layout.getWidth() + overscrollX - this.getViewWidth()));
                 } else if (isPastLeft && !isPastRight) {
-                    xScroll = Mth.clamp(xScroll - (this.getX() + contentMargin - widget.getX()), -overscrollX, Math.max(0, layout.getWidth() + overscrollX - this.getViewWidth()));
+                    xScroll = Math.clamp(xScroll - (this.getX() + contentMargin - widget.getX()), -overscrollX, Math.max(0, layout.getWidth() + overscrollX - this.getViewWidth()));
                 }
             }
         }

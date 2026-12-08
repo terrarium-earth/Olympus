@@ -9,6 +9,15 @@ import net.minecraft.client.gui.components.AbstractWidget;
  */
 public interface WidgetRenderer<T extends AbstractWidget> {
 
+
+    default void render(GuiGraphicsExtractor graphics, WidgetRendererContext<T> context) {
+        render(graphics, context, graphics.partialTicks());
+    }
+
+    default void render(GuiGraphicsExtractor graphics, T context) {
+        render(graphics, new WidgetRendererContext<>(context, graphics));
+    }
+
     void render(GuiGraphicsExtractor graphics, WidgetRendererContext<T> widget, float partialTick);
 
     default WidgetRenderer<T> withPadding(int padding) {

@@ -13,14 +13,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.IMEPreeditOverlay;
+import net.minecraft.client.gui.GuiPipeline;import net.minecraft.client.gui.components.IMEPreeditOverlay;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.PreeditEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -246,7 +246,7 @@ public class TextBox extends BaseWidget {
     }
 
     public void setCursorPosition(int pos) {
-        this.cursorPos = Mth.clamp(pos, 0, this.state.get().length());
+        this.cursorPos = Math.clamp(pos, 0, this.state.get().length());
     }
 
     @Override
@@ -337,13 +337,13 @@ public class TextBox extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         if (this.isVisible()) {
             String value = this.state.get().isEmpty() && !this.placeholder.isEmpty() ? this.placeholder : this.state.get();
 
-            Identifier texture = sprites.get(this.active, this.isHoveredOrFocused());
+            Identifier texture = sprites.get(this.active, this.isHovered());
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, this.getX(), this.getY(), this.width, this.height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, texture, this.getX(), this.getY(), this.width, this.height);
 
             int displayCursorDiff = this.cursorPos - this.displayPos;
             int displayHighlightDiff = this.highlightPos - this.displayPos;
@@ -377,7 +377,7 @@ public class TextBox extends BaseWidget {
             }
 
             if (showCursor) {
-                graphics.fill(RenderPipelines.GUI, o - 1, m - 1, o, m + 1 + 9, 0xffd0d0d0);
+                graphics.fill(GuiPipeline.DEFAULT, o - 1, m - 1, o, m + 1 + 9, 0xffd0d0d0);
             }
 
             if (displayHighlightDiff != displayCursorDiff) {
@@ -409,11 +409,11 @@ public class TextBox extends BaseWidget {
 
 
     private void renderHighlight(GuiGraphicsExtractor graphics, int minX, int minY, int maxX, int maxY) {
-        int x1 = Mth.clamp(Math.min(minX, maxX), this.getX(), this.getX() + this.width - PADDING);
-        int x2 = Mth.clamp(Math.max(minX, maxX), this.getX(), this.getX() + this.width - PADDING);
+        int x1 = Math.clamp(Math.min(minX, maxX), this.getX(), this.getX() + this.width - PADDING);
+        int x2 = Math.clamp(Math.max(minX, maxX), this.getX(), this.getX() + this.width - PADDING);
         int y1 = Math.min(minY, maxY);
         int y2 = Math.max(minY, maxY);
-        graphics.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, x1, y1, x2, y2, 0xff0000ff);
+        graphics.fill(GuiPipeline.TEXT_HIGHLIGHT, x1, y1, x2, y2, 0xff0000ff);
     }
 
     @Nullable
@@ -433,7 +433,7 @@ public class TextBox extends BaseWidget {
 
     public void setHighlightPos(int position) {
         int length = this.state.get().length();
-        this.highlightPos = Mth.clamp(position, 0, length);
+        this.highlightPos = Math.clamp(position, 0, length);
         if (this.displayPos > length) {
             this.displayPos = length;
         }
@@ -451,7 +451,7 @@ public class TextBox extends BaseWidget {
             this.displayPos -= this.displayPos - this.highlightPos;
         }
 
-        this.displayPos = Mth.clamp(this.displayPos, 0, length);
+        this.displayPos = Math.clamp(this.displayPos, 0, length);
     }
 
     public boolean isVisible() {

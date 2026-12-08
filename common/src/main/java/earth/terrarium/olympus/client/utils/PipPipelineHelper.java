@@ -1,12 +1,12 @@
 package earth.terrarium.olympus.client.utils;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Internal
 public interface PipPipelineHelper {
 
-    default RenderPipeline olympus$pipelineOverride() {
+    default GuiPipeline olympus$pipelineOverride() {
         return null;
     }
 

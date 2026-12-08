@@ -1,12 +1,12 @@
 package earth.terrarium.olympus.client.images;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
-import net.minecraft.resources.Identifier;
-
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureResources;
+import net.minecraft.resources.Identifier;
 
 public class ImageEntry {
 
@@ -22,7 +22,9 @@ public class ImageEntry {
     public Identifier id() {
         var manager = Minecraft.getInstance().getTextureManager();
         if (!this.loaded && this.image.state() == CompletableFuture.State.SUCCESS) {
-            manager.register(this.location, new DynamicTexture(location::toString, this.image.resultNow()));
+            manager.registerProvider(
+                this.location,
+                new ExternalTextureProvider(TextureResources.from2dImage(() -> "Olympus image entry for " + location, this.image.resultNow())));
             this.loaded = true;
             return this.location;
         } else if (this.loaded) {
@@ -33,7 +35,9 @@ public class ImageEntry {
     }
 
     public void release() {
-        if (this.image.state() != CompletableFuture.State.SUCCESS) return;
+        if (this.image.state() != CompletableFuture.State.SUCCESS) {
+            return;
+        }
         Minecraft.getInstance().getTextureManager().release(this.location);
     }
 }

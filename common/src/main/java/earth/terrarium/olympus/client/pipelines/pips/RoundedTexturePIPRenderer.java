@@ -1,12 +1,12 @@
 package earth.terrarium.olympus.client.pipelines.pips;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import earth.terrarium.olympus.client.pipelines.RoundedTexture;
 import earth.terrarium.olympus.client.pipelines.renderer.PipelineSubmit;
@@ -15,11 +15,11 @@ import earth.terrarium.olympus.client.utils.GuiGraphicsHelper;
 import earth.terrarium.olympus.client.utils.PipPipelineHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.GuiPipeline;import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import org.jetbrains.annotations.NotNull;
@@ -45,8 +45,8 @@ public class RoundedTexturePIPRenderer extends PictureInPictureRenderer<RoundedT
     }
 
     @Override
-    public RenderPipeline olympus$pipelineOverride() {
-        return RenderPipelines.GUI_TEXTURED;
+    public GuiPipeline olympus$pipelineOverride() {
+        return GuiPipeline.TEXTURED;
     }
 
     @Override

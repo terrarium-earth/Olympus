@@ -8,7 +8,8 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -28,17 +29,19 @@ public class EyedropperOverlay extends Overlay {
     public static void open(HsbState state) {
         Minecraft minecraft = Minecraft.getInstance();
         Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget(), image -> {
-            DynamicTexture texture = new DynamicTexture(() -> "Olympus Eyedropper Screenshot", image);
-            minecraft.getTextureManager().register(SCREEN_TEXTURE, texture);
-            minecraft.gui.setScreen(new EyedropperOverlay(minecraft.gui.screen(), texture.getPixels(), state));
+            minecraft.getTextureManager().registerProvider(SCREEN_TEXTURE, new ExternalTextureProvider(TextureResources.from2dImage(() -> "Olympus Eyedropper Screenshot", image)));
+            minecraft.gui.setScreen(new EyedropperOverlay(minecraft.gui.screen(), image, state));
         });
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
         double guiScale = Minecraft.getInstance().getWindow().getGuiScale();
 
         graphics.blit(SCREEN_TEXTURE, 0, 0, this.width, this.height, 0f, 1f, 0f, 1f);
+
+        var mouseX = graphics.mouseX();
+        var mouseY = graphics.mouseY();
 
         int x = mouseX - 5;
         int y = mouseY - 5;

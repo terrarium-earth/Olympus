@@ -1,5 +1,6 @@
 package earth.terrarium.olympus.client.components.base.renderer;
 
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 
 public final class WidgetRendererContext<T extends AbstractWidget> {
@@ -11,6 +12,11 @@ public final class WidgetRendererContext<T extends AbstractWidget> {
     private int height;
     private int x;
     private int y;
+
+
+    public WidgetRendererContext(T widget, GuiGraphicsExtractor graphics) {
+        this(widget, graphics.mouseX(), graphics.mouseY());
+    }
 
     public WidgetRendererContext(T widget, int mouseX, int mouseY) {
         this.widget = widget;
