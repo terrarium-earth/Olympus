@@ -2,7 +2,6 @@ package earth.terrarium.olympus.client.components.renderers;
 
 import earth.terrarium.olympus.client.components.base.BaseWidget;
 import earth.terrarium.olympus.client.components.base.renderer.WidgetRenderer;
-import earth.terrarium.olympus.client.components.base.renderer.WidgetRendererContext;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.jetbrains.annotations.NotNull;
 

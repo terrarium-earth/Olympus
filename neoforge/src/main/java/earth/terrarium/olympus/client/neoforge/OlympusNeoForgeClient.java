@@ -1,6 +1,5 @@
 package earth.terrarium.olympus.client.neoforge;
 
-import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 import earth.terrarium.olympus.client.images.ImageProviders;
 import earth.terrarium.olympus.client.pipelines.RoundedRectangle;
 import earth.terrarium.olympus.client.pipelines.RoundedTexture;

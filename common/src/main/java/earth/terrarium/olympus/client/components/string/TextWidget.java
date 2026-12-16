@@ -2,7 +2,6 @@ package earth.terrarium.olympus.client.components.string;
 
 import com.teamresourceful.resourcefullib.common.color.Color;
 import earth.terrarium.olympus.client.components.base.BaseWidget;
-import earth.terrarium.olympus.client.components.base.renderer.WidgetRendererContext;
 import earth.terrarium.olympus.client.components.renderers.ColorableWidget;
 import earth.terrarium.olympus.client.components.renderers.TextWidgetRenderer;
 import earth.terrarium.olympus.client.components.renderers.WidgetRenderers;
