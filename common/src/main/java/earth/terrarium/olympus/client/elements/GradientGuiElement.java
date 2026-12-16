@@ -1,7 +1,8 @@
 package earth.terrarium.olympus.client.elements;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import org.jetbrains.annotations.NotNull;
 
 public class GradientGuiElement extends BaseGuiElement {
@@ -12,7 +13,7 @@ public class GradientGuiElement extends BaseGuiElement {
     private final int col4;
 
     public GradientGuiElement(int col1, int col2, int col3, int col4) {
-        super(RenderPipelines.GUI);
+        super(GuiPipeline.DEFAULT);
 
         this.col1 = col1;
         this.col2 = col2;

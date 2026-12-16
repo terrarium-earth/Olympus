@@ -1,11 +1,11 @@
 package earth.terrarium.olympus.client.elements;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import earth.terrarium.olympus.client.utils.GuiGraphicsHelper;
 import earth.terrarium.olympus.client.utils.TextureUtils;
 import net.minecraft.Optionull;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -16,28 +16,28 @@ import org.joml.Matrix3x2f;
 
 public abstract class BaseGuiElement implements GuiElementRenderState {
 
-    private final RenderPipeline pipeline;
+    private final GuiPipeline pipeline;
     private final TextureSetup texture;
 
     private Matrix3x2f pose;
     private ScreenRectangle scissor;
     private ScreenRectangle bounds;
 
-    public BaseGuiElement(RenderPipeline pipeline, TextureSetup texture) {
+    public BaseGuiElement(GuiPipeline pipeline, TextureSetup texture) {
         this.pipeline = pipeline;
         this.texture = texture;
     }
 
-    public BaseGuiElement(RenderPipeline pipeline) {
+    public BaseGuiElement(GuiPipeline pipeline) {
         this(pipeline, TextureSetup.noTexture());
     }
 
-    public BaseGuiElement(RenderPipeline pipeline, Identifier texture) {
+    public BaseGuiElement(GuiPipeline pipeline, Identifier texture) {
         this(pipeline, TextureUtils.single(texture));
     }
 
     @Override
-    public @NotNull RenderPipeline pipeline() {
+    public @NotNull GuiPipeline pipeline() {
         return this.pipeline;
     }
 

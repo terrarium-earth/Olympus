@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import earth.terrarium.olympus.client.components.base.BaseWidget;
 import earth.terrarium.olympus.client.components.base.renderer.WidgetRenderer;
-import earth.terrarium.olympus.client.components.base.renderer.WidgetRendererContext;
 import earth.terrarium.olympus.client.components.dropdown.DropdownBuilder;
 import earth.terrarium.olympus.client.components.dropdown.DropdownState;
 import earth.terrarium.olympus.client.components.renderers.WidgetRenderers;
@@ -35,11 +34,11 @@ public class Button extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.isHovered = graphics.containsPointInScissor(mouseX, mouseY) && isMouseOver(mouseX, mouseY);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        this.isHovered = graphics.containsPointInScissor(graphics.mouseX(), graphics.mouseY()) && isMouseOver(graphics.mouseX(), graphics.mouseY());
 
-        this.background.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY), partialTick);
-        this.foreground.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY), partialTick);
+        this.background.render(graphics, this);
+        this.foreground.render(graphics, this);
 
         if (this.isHovered) {
             graphics.requestCursor(CursorTypes.POINTING_HAND);

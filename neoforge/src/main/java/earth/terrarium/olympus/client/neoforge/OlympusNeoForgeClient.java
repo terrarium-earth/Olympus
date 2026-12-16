@@ -7,6 +7,7 @@ import earth.terrarium.olympus.client.pipelines.pips.RoundedRectanglePIPRenderer
 import earth.terrarium.olympus.client.pipelines.pips.RoundedTexturePIPRenderer;
 import earth.terrarium.olympus.client.pipelines.renderer.PipelineSubmitFeatureRenderer;
 import earth.terrarium.olympus.client.ui.UIConstants;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -29,8 +30,8 @@ public class OlympusNeoForgeClient {
             event.register(RoundedTexturePIPRenderer.State.class, RoundedTexturePIPRenderer::new);
         });
         bus.addListener((RegisterRenderPipelinesEvent event) -> {
-            event.registerPipeline(RoundedTexture.PIPELINE);
-            event.registerPipeline(RoundedRectangle.PIPELINE);
+            event.registerStaticPipeline(RoundedTexture.PIPELINE, RenderPassLayouts.COLOR_ONLY);
+            event.registerStaticPipeline(RoundedRectangle.PIPELINE, RenderPassLayouts.COLOR_ONLY);
         });
     }
 }

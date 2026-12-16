@@ -63,15 +63,17 @@ public abstract class BaseParentWidget extends BaseWidget implements ContainerEv
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (isMouseOver(mouseX, mouseY) && graphics.containsPointInScissor(mouseX, mouseY)) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        if (isMouseOver(graphics.mouseX(), graphics.mouseY()) && graphics.containsPointInScissor(graphics.mouseX(), graphics.mouseY())) {
             for (Renderable renderable : renderables) {
-                renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+                renderable.extractRenderState(graphics);
             }
         } else {
-            for (Renderable renderable : renderables) {
-                renderable.extractRenderState(graphics, -1, -1, partialTicks);
-            }
+            graphics.extractWithoutMouse(() -> {
+                for (Renderable renderable : renderables) {
+                    renderable.extractRenderState(graphics);
+                }
+            });
         }
     }
 

@@ -104,7 +104,7 @@ public class MultilineTextWidget extends AbstractStringWidget {
 	}
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		Font font = this.getFont();
 
 		int x = this.getX() + Math.round(this.alignX * (float)(this.getWidth() - maxLineWidth));
@@ -127,7 +127,7 @@ public class MultilineTextWidget extends AbstractStringWidget {
 		}
 		pose.popMatrix();
 
-		Style style = getStyle(mouseX, mouseY);
+		Style style = getStyle(graphics.mouseX(), graphics.mouseY());
 		if (style != null && style.getClickEvent() != null) {
             graphics.requestCursor(CursorTypes.POINTING_HAND);
 		}

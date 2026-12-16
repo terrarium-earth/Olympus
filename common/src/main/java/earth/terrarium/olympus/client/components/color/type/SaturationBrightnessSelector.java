@@ -18,7 +18,7 @@ public class SaturationBrightnessSelector extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         HsbColor color = state.get();
 
         int posX = Math.round(color.saturation() * this.getWidth());
@@ -60,8 +60,8 @@ public class SaturationBrightnessSelector extends BaseWidget {
         if (x < 0 || x >= this.getWidth() || y < 0 || y >= this.getHeight()) return false;
         this.state.set(HsbColor.of(
                 this.state.get().hue(),
-                Mth.clamp(x / (float) this.getWidth(), 0f, 1f),
-                1 - Mth.clamp(y / (float) this.getHeight(), 0f, 1f),
+                Math.clamp(x / (float) this.getWidth(), 0f, 1f),
+                1 - Math.clamp(y / (float) this.getHeight(), 0f, 1f),
                 255
         ));
         return true;

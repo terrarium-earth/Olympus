@@ -30,14 +30,14 @@ public class Slider extends BaseWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.background.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY), partialTick);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        this.background.render(graphics, this);
 
         graphics.enableScissor(this.getX(), this.getY(), this.getX() + (int) (this.getWidth() * this.state.get()), this.getBottom());
-        this.bar.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY), partialTick);
+        this.bar.render(graphics, this);
         graphics.disableScissor();
 
-        extractThumbRenderState(graphics, mouseX, mouseY, partialTick);
+        extractThumbRenderState(graphics);
 
         if (this.isDragging) {
             graphics.requestCursor(CursorTypes.RESIZE_EW);
@@ -53,11 +53,11 @@ public class Slider extends BaseWidget {
     // Generics with a super wildcard infers incorrectly so we just use raw types here.
     // This is safe because we know the type of the widget is Slider.
     @SuppressWarnings({"rawtypes", "unchecked"})
-    private void extractThumbRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        WidgetRendererContext ctx = new WidgetRendererContext<>(this, mouseX, mouseY);
+    private void extractThumbRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        WidgetRendererContext ctx = new WidgetRendererContext<>(this, graphics);
         ctx.setSize(this.height, this.height);
         ctx.setPosition((int) (this.getX() + this.getWidth() * this.state.get() - this.height / 2f), this.getY());
-        this.thumb.render(graphics, ctx, partialTick);
+        this.thumb.render(graphics, ctx);
     }
 
     /**
@@ -102,7 +102,7 @@ public class Slider extends BaseWidget {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
-        if (this.isHoveredOrFocused()) {
+        if (this.isHovered() || this.isFocused()) {
             this.state.set(Math.clamp(this.state.get() + (float) scrollY * 0.05f, 0, 1));
             return true;
         }

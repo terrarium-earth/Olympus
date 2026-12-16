@@ -4,11 +4,12 @@ import earth.terrarium.olympus.client.ui.Overlay;
 import earth.terrarium.olympus.client.ui.UIConstants;
 import earth.terrarium.olympus.client.ui.UITexts;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 
@@ -66,21 +67,21 @@ public abstract class BaseModal extends Overlay {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         this.extractBlurredBackground(graphics);
         this.extractMenuBackground(graphics);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UIConstants.MODAL, this.left, this.top, this.modalWidth, this.modalHeight);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UIConstants.MODAL_HEADER, this.left + 1, this.top + 1, this.modalWidth - 2, TITLE_BAR_HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, UIConstants.MODAL, this.left, this.top, this.modalWidth, this.modalHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, UIConstants.MODAL_HEADER, this.left + 1, this.top + 1, this.modalWidth - 2, TITLE_BAR_HEIGHT);
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        renderForeground(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        renderForeground(graphics);
     }
 
-    public void renderForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderForeground(GuiGraphicsExtractor graphics) {
         graphics.text(
             this.font,
             this.title, this.left + INNER_PADDING, (int) (this.top + (TITLE_BAR_HEIGHT - 9) / 2f) + 2,

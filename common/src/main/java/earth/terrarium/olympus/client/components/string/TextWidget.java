@@ -2,7 +2,6 @@ package earth.terrarium.olympus.client.components.string;
 
 import com.teamresourceful.resourcefullib.common.color.Color;
 import earth.terrarium.olympus.client.components.base.BaseWidget;
-import earth.terrarium.olympus.client.components.base.renderer.WidgetRendererContext;
 import earth.terrarium.olympus.client.components.renderers.ColorableWidget;
 import earth.terrarium.olympus.client.components.renderers.TextWidgetRenderer;
 import earth.terrarium.olympus.client.components.renderers.WidgetRenderers;
@@ -30,8 +29,8 @@ public class TextWidget extends BaseWidget implements ColorableWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderer.render(graphics, new WidgetRendererContext<>(this, mouseX, mouseY), partialTick);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        this.renderer.render(graphics, this);
     }
 
     @Override

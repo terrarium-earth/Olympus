@@ -1,10 +1,8 @@
 package earth.terrarium.olympus.client.pipelines.renderer;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import java.util.ArrayList;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
@@ -65,12 +63,8 @@ public class PipelineSubmitFeatureRenderer implements FeatureRenderer<PipelineSu
             var submit = group.submit;
             var executeInfo = stagedVertexBuffer.getExecuteInfo(group.draw);
 
-            pass.setPipeline(RenderSystem.getCompiledPipeline(submit.pipeline()));
+            pass.setPipeline(RenderSystem.getCompiledPipeline(submit.pipeline(), pass.activeSubpass()));
 
-            var scissor = RenderSystem.getScissorStateForRenderTypeDraws();
-            if (scissor.enabled()) {
-                pass.enableScissor(scissor.x(), scissor.y(), scissor.width(), scissor.height());
-            }
             var textures = submit.textures();
 
             if (textures.texure0() != null) {

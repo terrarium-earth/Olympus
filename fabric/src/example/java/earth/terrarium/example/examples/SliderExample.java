@@ -28,8 +28,8 @@ public class SliderExample extends ExampleScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.text(font, "Slider Value: " + this.sliderValue.get(), 10, 10, -1);
     }
 }
